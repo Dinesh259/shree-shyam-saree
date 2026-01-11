@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* LUXURY PALETTE (Always Light Mode) */
+  --background: #fafaf9; /* Stone-50 (Cream) */
+  --foreground: #1c1917; /* Stone-900 (Soft Black) */
+  
+  /* Brand Colors */
+  --rose-900: #881337;
+  --rose-50: #fff1f2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Map Fonts */
+  --font-sans: var(--font-lato); 
+  --font-serif: var(--font-playfair);
+
+  /* Define Colors for Tailwind to use */
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-900: #1c1917;
+  --color-rose-900: #881337;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Force the body to use these colors */
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased; /* Makes text sharper */
+}
+
+/* Fix Inputs to be High Contrast */
+input, select, textarea {
+  background-color: white;
+  color: #1c1917;
+  border: 1px solid #e7e5e4; /* Stone-200 */
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #1c1917; /* Black Focus Ring */
+  border-color: transparent;
 }
